@@ -12,9 +12,9 @@ Load `pg_stat_monitor` at the start time by adding it to the `shared_preload_lib
     ALTER SYSTEM SET shared_preload_libraries = 'pg_stat_monitor';
     ```
 
-    > **NOTE**: If you’ve added other modules to the `shared_preload_libraries` parameter (for example, `pg_stat_statements`), list all of them separated by commas for the `ALTER SYSTEM` command. 
+    > **NOTE**: If you’ve added other modules to the `shared_preload_libraries` parameter (for example, `pg_stat_statements`), list all of them for the `ALTER SYSTEM` command. Quote each module name separately and separate them with commas.
     >
-    >`pg_stat_monitor` **must** follow `pg_stat_statements`. For example, `ALTER SYSTEM SET shared_preload_libraries = 'foo, pg_stat_statements, pg_stat_monitor'`.
+    >`pg_stat_monitor` **must** follow `pg_stat_statements`. For example, `ALTER SYSTEM SET shared_preload_libraries = 'foo', 'pg_stat_statements', 'pg_stat_monitor';`.
 
 2. Start or restart the `postgresql` instance to apply the changes.
 

@@ -22,7 +22,7 @@ To uninstall `pg_stat_monitor`, do the following:
 
     !!! important
 
-        If the `shared_preload_libraries` parameter includes other modules, specify them all for the `ALTER SYSTEM SET` command to keep using them.
+        If the `shared_preload_libraries` parameter includes other modules, specify them all for the `ALTER SYSTEM SET` command to keep using them. Quote each module name separately, for example: `ALTER SYSTEM SET shared_preload_libraries = 'foo', 'pg_stat_statements';`.
 
 4. Restart the `postgresql` instance to apply the changes. The following command restarts PostgreSQL 15. Replace the version value with the one you are using. 
 
